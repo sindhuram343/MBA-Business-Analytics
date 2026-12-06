@@ -26,12 +26,7 @@ if page == "Financial Performance":
     else:
         st.info('The business has reached break-even.')
 
-st.sidebar.title("MBA Business Analytics")
 
-page = st.sidebar.radio(
-    "Choose Dashboard",
-    ["Financial Performance", "Sales Dashboard"]
-)
 
 elif page == "Sales Dashboard":
     import sales_dashboard
