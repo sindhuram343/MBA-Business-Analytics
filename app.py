@@ -1,20 +1,38 @@
 import streamlit as st
+st.sidebar.title("MBA Business Analytics")
 
-st.title('MBA Business Dashboard')
-st.header('Financial Performance')
+page = st.sidebar.radio(
+    "Choose Dashboard",
+    ["Financial Performance", "Sales Dashboard"]
+)
 
-sales = st.number_input('Enter Total Sales', min_value=0)
-expenses = st.number_input('Enter Total Expenses', min_value=0)
+if page == "Financial Performance":
+    st.title('MBA Business Dashboard')
+    st.header('Financial Performance')
+    
+    sales = st.number_input('Enter Total Sales', min_value=0)
+    expenses = st.number_input('Enter Total Expenses', min_value=0)
+    
+    profit = sales - expenses
+    
+    st.metric('Total Sales', sales)
+    st.metric('Total Expenses', expenses)
+    st.metric('Net Profit', profit)
+    
+    if profit > 0:
+        st.success('The business is profitable!')
+    elif profit < 0:
+        st.error('The business is operating at a loss.')
+    else:
+        st.info('The business has reached break-even.')
 
-profit = sales - expenses
+st.sidebar.title("MBA Business Analytics")
 
-st.metric('Total Sales', sales)
-st.metric('Total Expenses', expenses)
-st.metric('Net Profit', profit)
+page = st.sidebar.radio(
+    "Choose Dashboard",
+    ["Financial Performance", "Sales Dashboard"]
+)
 
-if profit > 0:
-    st.success('The business is profitable!')
-elif profit < 0:
-    st.error('The business is operating at a loss.')
-else:
-    st.info('The business has reached break-even.')
+elif page == "Sales Dashboard":
+    import sales_dashboard
+    
